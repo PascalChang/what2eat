@@ -1,0 +1,45 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/what2eat?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: "00000"
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: update  # 開發環境使用 update，自動建立/更新表結構
+    show-sql: true      # 顯示 SQL 語句
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+        
+# 開發環境 API Keys (測試用)
+api:
+  google:
+    maps:
+      api-key: your-google-maps-api-key-here
+      base-url: https://maps.googleapis.com/maps/api
+    places:
+      base-url: https://places.googleapis.com/v1
+  
+  foursquare:
+    api-key: your-foursquare-api-key-here
+    base-url: https://api.foursquare.com/v3
+  
+  yelp:
+    api-key: your-yelp-api-key-here
+    base-url: https://api.yelp.com/v3
+
+# 開發環境日誌設定
+logging:
+  level:
+    com.what2eat: DEBUG
+    org.springframework.web: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"

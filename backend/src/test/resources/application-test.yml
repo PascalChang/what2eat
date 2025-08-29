@@ -1,0 +1,28 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb
+    username: sa
+    password: 
+    driver-class-name: org.h2.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+
+# Disable third-party API calls in tests
+api:
+  google:
+    maps:
+      api-key: test-key
+      base-url: http://localhost:8080/mock
+  foursquare:
+    api-key: test-key
+    base-url: http://localhost:8080/mock
+  yelp:
+    api-key: test-key
+    base-url: http://localhost:8080/mock
+
+logging:
+  level:
+    com.what2eat: INFO
